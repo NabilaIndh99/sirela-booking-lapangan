@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>SiReLa - Sistem Reservasi Lapangan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-page">
+      <div class="login-box">
+        <div class="login-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#2C7DA0"
+            stroke-width="1.5"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <h2>Selamat Datang</h2>
+        <p class="login-subtitle">Silakan login ke SiReLa</p>
+        <input type="text" id="loginUsername" placeholder="Username" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <button onclick="login()">MASUK</button>
+        <div class="login-info">
+          Belum punya akun?
+          <a href="#" onclick="tampilkanRegistrasi()">Daftar di sini</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRASI PAGE -->
+    <div id="registerPage" class="login-page hidden">
+      <div class="login-box">
+        <div class="login-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#2C7DA0"
+            stroke-width="1.5"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <h2>Daftar Akun</h2>
+        <p class="login-subtitle">Bergabung dengan SiReLa</p>
+        <input type="text" id="regNama" placeholder="Nama Lengkap" />
+        <input type="text" id="regNoHp" placeholder="No HP" />
+        <input type="text" id="regUsername" placeholder="Username" />
+        <input type="password" id="regPassword" placeholder="Password" />
+        <button onclick="registerCustomer()">DAFTAR</button>
+        <div class="login-info">
+          Sudah punya akun?
+          <a href="#" onclick="tampilkanLogin()">Login di sini</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <header id="header" class="hidden">
+      <div class="header-content">
+        <span class="logo">🏸 SiReLa</span>
+        <span class="tagline">Sistem Reservasi Lapangan</span>
+      </div>
+    </header>
+    <nav id="navbar" class="navbar hidden">
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-menu" id="navMenu">
+        <a href="#" onclick="showPage('beranda')"
+          ><i data-lucide="home"></i> Beranda</a
+        >
+        <a href="#" onclick="showPage('reservasi')"
+          ><i data-lucide="calendar"></i> Reservasi</a
+        >
+        <a
+          id="admin-only-1"
+          class="hidden"
+          href="#"
+          onclick="showPage('booking')"
+          ><i data-lucide="list"></i> Booking</a
+        >
+        <a
+          id="admin-only-2"
+          class="hidden"
+          href="#"
+          onclick="showPage('pembayaran')"
+          ><i data-lucide="credit-card"></i> Pembayaran</a
+        >
+        <a
+          id="admin-only-3"
+          class="hidden"
+          href="#"
+          onclick="showPage('laporan')"
+          ><i data-lucide="bar-chart"></i> Laporan</a
+        >
+        <a
+          id="customer-only-1"
+          class="hidden"
+          href="#"
+          onclick="showPage('bookingSaya')"
+          ><i data-lucide="folder"></i> Booking Saya</a
+        >
+        <a href="#" onclick="logout()"><i data-lucide="log-out"></i> Logout</a>
+      </div>
+    </nav>
+    <main id="mainContent" class="hidden">
+      <section id="beranda" class="active">
+        <div id="dynamicGreeting"></div>
+        <div id="statsArea" class="stats-container"></div>
+        <div class="section-header">
+          <h2>☕ Koleksi Lapangan Kami</h2>
+          <p>Pilih lapangan favorit Anda dan mulai bertanding</p>
+        </div>
+        <div class="card-list">
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="futsal.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Futsal</h3>
+              <p class="card-price">Rp 200.000 <span>/ jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Futsal',
+                    'futsal.jpeg',
+                    '• Rumput sintetis premium • Lampu LED terang • Area bench pemain • Bola & rompi • Ruang tunggu • Toilet & ganti.',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="bola.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Sepak Bola</h3>
+              <p class="card-price">Rp 500.000 <span>/ jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Bola',
+                    'bola.jpeg',
+                    '• Rumput alami/sintetis • Gawang standar • Area tribun • Bola pertandingan • Area pemanasan • Toilet & ganti.',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="badminton.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Badminton</h3>
+              <p class="card-price">Rp 75.000 <span>/ jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Badminton',
+                    'badminton.jpeg',
+                    '• Lantai vinyl anti-slip • Net turnamen • Shuttlecock & raket (opsional) • Lampu indoor anti-silau • Kursi pemain • Toilet.',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="basket.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Basket</h3>
+              <p class="card-price">Rp 300.000 <span>/ jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Basket',
+                    'basket.jpeg',
+                    '• Lantai vinyl/kayu • Ring standar FIBA • Bola basket • Bench pemain • Lampu terang • Toilet & ruang ganti',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="padel.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Padel</h3>
+              <p class="card-price">Rp 500.000 <span>/ Jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Padel',
+                    'padel.jpeg',
+                    '• Kandang kaca 12mm • Lantai khusus padel • Net turnamen • Raket & bola (opsional) • Area istirahat • Pencahayaan merata.',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-image-wrapper">
+              <img src="voli.jpeg" class="card-img" />
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Voli</h3>
+              <p class="card-price">Rp 250.000 <span>/ jam</span></p>
+              <button
+                class="card-button"
+                onclick="
+                  bukaPopup(
+                    'Voli',
+                    'voli.jpeg',
+                    '• Lapangan indoor ber-AC • Net standar FIVB • Bola voli premium • Lampu LED non-silau • Area pemanasan • Toilet & ruang ganti • Tempat duduk pemain • Sound system.',
+                  )
+                "
+              >
+                Detail Lapangan
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservasi">
+        <div class="section-header">
+          <h2>Form Reservasi</h2>
+          <p>Isi data berikut untuk melakukan pemesanan lapangan</p>
+        </div>
+        <form onsubmit="tambahBooking(event)">
+          <div class="form-group">
+            <label>Nama Lengkap</label
+            ><input id="nama" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label>No HP</label
+            ><input id="nohp" placeholder="08xx-xxxx-xxxx" required />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Main</label
+            ><input type="date" id="tanggal" required />
+          </div>
+          <div class="form-group">
+            <label>Jam Main</label><input type="time" id="jam" required />
+          </div>
+          <div class="form-group">
+            <label>Durasi (Jam)</label
+            ><input
+              type="number"
+              id="durasi"
+              min="1"
+              placeholder="1"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Pilih Lapangan</label
+            ><select id="lapangan">
+              <option value="Futsal">🏸 Futsal</option>
+              <option value="Bola">⚽ Sepak Bola</option>
+              <option value="Badminton">🏸 Badminton</option>
+              <option value="Basket">🏀 Basket</option>
+              <option value="Padel">🎾 Padel</option>
+              <option value="Voli">🏐 Voli</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status Pembayaran</label
+            ><select id="status">
+              <option value="Belum">Belum Dibayar</option>
+              <option value="Qris">QRIS</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+          <div class="form-group button-group">
+            <button type="submit" class="btn-primary">Simpan Reservasi</button
+            ><button
+              type="button"
+              id="btnBatal"
+              class="btn-secondary"
+              style="display: none"
+              onclick="cancelEdit()"
+            >
+              Batal
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="booking">
+        <div class="section-header">
+          <h2>Data Booking</h2>
+          <p>Kelola semua pemesanan lapangan</p>
+        </div>
+        <div class="table-wrapper"><table id="tabelBooking"></table></div>
+      </section>
+      <section id="pembayaran">
+        <div class="section-header">
+          <h2>Pembayaran</h2>
+          <p>Pantau status pembayaran customer</p>
+        </div>
+        <div class="table-wrapper"><table id="tabelPembayaran"></table></div>
+      </section>
+      <section id="laporan">
+        <div class="section-header">
+          <h2>Laporan Pendapatan</h2>
+          <p>Analisis pendapatan per periode</p>
+        </div>
+        <div class="filter-print">
+          <select
+            id="bulanLaporan"
+            onchange="hitungLaporan()"
+            class="month-filter"
+          >
+            <option value="all">📅 Semua Bulan</option>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option></select
+          ><button onclick="cetakLaporan()" class="print-report-btn">
+            🖨️ Cetak Laporan
+          </button>
+        </div>
+        <div class="table-wrapper"><table id="tabelLaporan"></table></div>
+        <div class="total-card">
+          <h3>Total Pendapatan: <span id="totalUang">Rp 0</span></h3>
+        </div>
+      </section>
+      <section id="bookingSaya">
+        <div class="section-header">
+          <h2>Booking Saya</h2>
+          <p>Riwayat pemesanan Anda</p>
+        </div>
+        <div class="table-wrapper"><table id="tabelBookingSaya"></table></div>
+      </section>
+    </main>
+
+    <!-- MODAL POPUP -->
+    <div id="popupModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="tutupPopup()">&times;</span>
+        <div class="modal-image-wrapper"><img id="popupImg" /></div>
+        <h2 id="popupTitle"></h2>
+        <p id="popupText"></p>
+      </div>
+    </div>
+    <div id="qrisPopup" class="hidden qris-popup">
+      <div class="qris-content">
+        <img src="qris.png" width="130" />
+        <p>Scan QR Code untuk melakukan pembayaran</p>
+        <div class="qris-buttons">
+          <button onclick="validasiQris()" class="btn-success">
+            Sudah Bayar</button
+          ><button onclick="tutupQris()" class="btn-secondary">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CETAK STRUK -->
+    <div id="printReceipt" class="print-receipt">
+      <div class="receipt-header">
+        <h2>Struk Pembayaran Booking Lapangan</h2>
+        <p>SiReLa - Sistem Reservasi Lapangan</p>
+        <hr />
+      </div>
+      <p><strong>ID Transaksi:</strong> <span id="receiptId"></span></p>
+      <p><strong>Tanggal Cetak:</strong> <span id="receiptDate"></span></p>
+      <p><strong>Nama Customer:</strong> <span id="receiptName"></span></p>
+      <p><strong>No HP:</strong> <span id="receiptPhone"></span></p>
+      <p><strong>Lapangan:</strong> <span id="receiptField"></span></p>
+      <p><strong>Tanggal Main:</strong> <span id="receiptPlayDate"></span></p>
+      <p><strong>Jam Main:</strong> <span id="receiptTime"></span></p>
+      <p><strong>Durasi:</strong> <span id="receiptDuration"></span></p>
+      <hr />
+      <p class="total">
+        <strong>Total Bayar:</strong> <span id="receiptTotal"></span>
+      </p>
+      <div class="receipt-footer">
+        <p>Terima kasih telah menggunakan SiReLa</p>
+      </div>
+    </div>
+
+    <!-- CETAK LAPORAN -->
+    <div id="printReport" class="print-report">
+      <h2>Laporan Pendapatan SiReLa</h2>
+      <p>Tanggal Cetak: <span id="reportDate"></span></p>
+      <p>Periode: <span id="reportPeriod"></span></p>
+      <div class="table-wrapper"><table id="reportTable"></table></div>
+      <h3>Total: <span id="reportTotal"></span></h3>
+    </div>
+
+    <footer>© 2026 SiReLa - Sistem Reservasi Lapangan</footer>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
